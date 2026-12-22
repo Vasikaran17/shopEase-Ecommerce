@@ -1,8 +1,10 @@
-const API_URL = "http://localhost:5000/api/products";
-const ORDER_API_URL = "http://localhost:5000/api/orders";
-const REGISTER_API_URL = "http://localhost:5000/api/customer/register";
-const LOGIN_API_URL = "http://localhost:5000/api/customer/login";
-const MY_ORDERS_API_URL = "http://localhost:5000/api/my-orders";
+const API_BASE_URL = "https://shopease-ecommerce-5cme.onrender.com";
+
+const API_URL = `${API_BASE_URL}/api/products`;
+const ORDER_API_URL = `${API_BASE_URL}/api/orders`;
+const REGISTER_API_URL = `${API_BASE_URL}/api/customer/register`;
+const LOGIN_API_URL = `${API_BASE_URL}/api/customer/login`;
+const MY_ORDERS_API_URL = `${API_BASE_URL}/api/my-orders`;
 
 let cart = [];
 let products = [];
