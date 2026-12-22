@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>ShopEase Admin</h2>
+        <div class="nav-actions">
+            <span id="adminName">Admin</span>
+            <button id="logoutBtn">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Admin Dashboard</h1>
+            <p>Manage and monitor customer orders.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Orders</h3>
+                <p id="totalOrders">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Pending Orders</h3>
+                <p id="pendingOrders">0</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>Processing Orders</h3>
+                <p id="processingOrders">0</p>
+            </div>
+        </section>
+
+        <section class="orders-section">
+            <div class="section-header">
+                <h2>Customer Orders</h2>
+                <button id="refreshBtn">Refresh Orders</button>
+            </div>
+
+            <div id="ordersContainer">
+                <p class="loading">Loading orders...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="admin-dashboard.js"></script>
+</body>
+</html>
