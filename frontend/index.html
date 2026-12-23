@@ -3,248 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShopEase | E-Commerce</title>
-    <link rel="stylesheet" href="style.css">
+
+    <title>ShopEase | Welcome</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #102a56, #2563eb, #60a5fa);
+            color: white;
+        }
+
+        .splash-container {
+            text-align: center;
+            padding: 30px;
+            animation: fadeIn 1.2s ease;
+        }
+
+        .logo-icon {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            color: #2563eb;
+            border-radius: 30px;
+            font-size: 55px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .logo span {
+            color: #bfdbfe;
+        }
+
+        .tagline {
+            font-size: 16px;
+            color: #e0edff;
+            margin-bottom: 35px;
+        }
+
+        .loading {
+            width: 150px;
+            height: 5px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+            margin: auto;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            height: 100%;
+            width: 0;
+            background: white;
+            animation: loading 2.5s linear forwards;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 32px;
+            background: white;
+            color: #2563eb;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .continue-btn:hover {
+            background: #dbeafe;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            margin-top: 45px;
+            font-size: 12px;
+            color: #dbeafe;
+        }
+
+        @keyframes loading {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <!-- Navbar -->
-    <header class="navbar">
-        <h2 class="logo">ShopEase.</h2>
+    <div class="splash-container">
 
-        <nav>
-            <a href="#">Home</a>
-            <a href="#products">Products</a>
-            <a href="#cart-section">Cart</a>
-            <a href="#orders-section">My Orders</a>
-            <a href="#customer-auth">Account</a>
-            <a href="#about">About</a>
-            <a href="admin.html" class="admin-nav-link">Admin Login</a>
-        </nav>
-
-        <button class="cart" id="view-cart">
-            🛒 Cart: <span id="cart-count">0</span>
-        </button>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <div>
-            <p class="tagline">WELCOME TO SHOPEASE</p>
-            <h1>Find Your Perfect<br>Products Here.</h1>
-            <p>Discover quality products at affordable prices.</p>
-            <a href="#products" class="shop-btn">Shop Now</a>
-        </div>
-    </section>
-
-    <!-- Customer Authentication -->
-    <section id="customer-auth" class="auth-section">
-
-        <h2>👤 Customer Account</h2>
-        <p id="auth-status">Login or create an account to manage your orders.</p>
-
-        <div id="auth-forms">
-
-            <!-- Registration -->
-            <div class="checkout-form">
-                <h3>Create Account</h3>
-
-                <form id="register-form">
-
-                    <label for="register-name">Full Name</label>
-                    <input
-                        type="text"
-                        id="register-name"
-                        placeholder="Enter Your Name"
-                        required
-                        maxlength="100"
-                    >
-
-                    <label for="register-email">Email Address</label>
-                    <input
-                        type="email"
-                        id="register-email"
-                        placeholder="Enter Your Email"
-                        required
-                        maxlength="150"
-                    >
-
-                    <label for="register-password">Password</label>
-                    <input
-                        type="password"
-                        id="register-password"
-                        placeholder="Create a Password"
-                        required
-                        minlength="8"
-                    >
-
-                    <button type="submit" id="register-btn">
-                        Register
-                    </button>
-
-                </form>
-
-                <p id="register-message" role="status"></p>
-            </div>
-
-            <!-- Login -->
-            <div class="checkout-form">
-                <h3>Customer Login</h3>
-
-                <form id="customer-login-form">
-
-                    <label for="login-email">Email Address</label>
-                    <input
-                        type="email"
-                        id="login-email"
-                        placeholder="Enter Your Email"
-                        required
-                    >
-
-                    <label for="login-password">Password</label>
-                    <input
-                        type="password"
-                        id="login-password"
-                        placeholder="Enter Your Password"
-                        required
-                    >
-
-                    <button type="submit" id="customer-login-btn">
-                        Login
-                    </button>
-
-                </form>
-
-                <p id="login-message" role="status"></p>
-            </div>
-
+        <div class="logo-icon">
+            🛍️
         </div>
 
-        <!-- Logged-in Customer -->
-        <div id="customer-profile" hidden>
+        <h1 class="logo">
+            Shop<span>Ease.</span>
+        </h1>
 
-            <h3>Welcome, <span id="customer-name-display"></span>!</h3>
+        <p class="tagline">
+            Your Shopping, Made Easy.
+        </p>
 
-            <p id="customer-email-display"></p>
-
-            <button type="button" id="customer-logout-btn">
-                Logout
-            </button>
-
+        <div class="loading">
+            <div class="loading-bar"></div>
         </div>
 
-    </section>
+        <a href="login.html" class="continue-btn">
+            Get Started →
+        </a>
 
-    <!-- Products -->
-    <main id="products">
-        <h2>Our Products</h2>
-        <p class="subtitle">Explore our latest collection</p>
+        <p class="copyright">
+            © 2026 ShopEase. All Rights Reserved.
+        </p>
 
-        <div id="product-list" class="product-grid">
-            <p>Loading products...</p>
-        </div>
-    </main>
+    </div>
 
-    <!-- Shopping Cart -->
-    <section id="cart-section" class="cart-section">
-
-        <h2>🛒 Shopping Cart</h2>
-
-        <div id="cart-items">
-            Your cart is empty.
-        </div>
-
-        <div class="cart-summary">
-            <h3>
-                Total Amount: ₹<span id="cart-total">0.00</span>
-            </h3>
-
-            <button id="clear-cart" class="clear-btn">
-                Clear Cart
-            </button>
-        </div>
-
-        <!-- Checkout -->
-        <div class="checkout-form">
-
-            <h2>Checkout Details</h2>
-            <p>Enter your details to place your order.</p>
-
-            <form id="checkout-form">
-
-                <label for="customer-name">Customer Name</label>
-                <input
-                    type="text"
-                    id="customer-name"
-                    placeholder="Enter Your Name"
-                    required
-                >
-
-                <label for="customer-email">Email Address</label>
-                <input
-                    type="email"
-                    id="customer-email"
-                    placeholder="Enter Your Email"
-                    required
-                >
-
-                <label for="customer-phone">Phone Number</label>
-                <input
-                    type="tel"
-                    id="customer-phone"
-                    placeholder="10 Digit Phone Number"
-                    pattern="[0-9]{10}"
-                    maxlength="10"
-                    required
-                >
-
-                <label for="delivery-address">Delivery Address</label>
-                <textarea
-                    id="delivery-address"
-                    placeholder="Enter Your Delivery Address"
-                    required
-                ></textarea>
-
-                <button type="submit" id="place-order-btn">
-                    Place Order
-                </button>
-
-            </form>
-
-            <p id="order-message" role="status" aria-live="polite"></p>
-
-        </div>
-
-    </section>
-
-    <!-- My Orders -->
-    <section id="orders-section" class="orders-section">
-
-        <div class="orders-heading">
-            <div>
-                <h2>📦 My Orders</h2>
-                <p>Track and manage your orders</p>
-            </div>
-
-            <button id="refresh-orders" class="refresh-btn">
-                ↻ Refresh Orders
-            </button>
-        </div>
-
-        <div id="orders-list">
-            <p>Please login to view your orders.</p>
-        </div>
-
-    </section>
-
-    <!-- Footer -->
-    <footer id="about">
-        <h2>ShopEase.</h2>
-        <p>Your one-stop destination for quality products.</p>
-        <p>© 2026 ShopEase. All rights reserved.</p>
-    </footer>
-
-    <script src="script.js"></script>
+    <script>
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 3000);
+    </script>
 
 </body>
-</html>
+</html> 

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Customer Login</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5ff;
+        }
+
+        .login-header {
+            background: #173b78;
+            color: white;
+            padding: 18px 7%;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .login-container {
+            max-width: 430px;
+            margin: 45px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tabs button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .tabs button.active {
+            color: #2563eb;
+            border-bottom: 3px solid #2563eb;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form h2 {
+            text-align: center;
+            color: #173b78;
+        }
+
+        .auth-form label {
+            display: block;
+            margin: 15px 0 7px;
+        }
+
+        .auth-form input {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+        }
+
+        .auth-form button[type="submit"] {
+            width: 100%;
+            margin-top: 22px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .auth-form button:disabled {
+            opacity: 0.6;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="login-header">
+        🛍️ ShopEase.
+    </header>
+
+    <main class="login-container">
+
+        <div class="tabs">
+            <button type="button" id="login-tab" class="active">
+                Login
+            </button>
+
+            <button type="button" id="register-tab">
+                Sign Up
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="customer-login-form" class="auth-form active">
+
+            <h2>Welcome Back!</h2>
+
+            <label for="login-email">Email Address</label>
+            <input
+                type="email"
+                id="login-email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="login-password">Password</label>
+            <input
+                type="password"
+                id="login-password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" id="customer-login-btn">
+                Login
+            </button>
+
+            <p id="login-message" class="message" role="status"></p>
+
+        </form>
+
+        <!-- Registration Form -->
+        <form id="register-form" class="auth-form">
+
+            <h2>Create Account</h2>
+
+            <label for="register-name">Full Name</label>
+            <input
+                type="text"
+                id="register-name"
+                placeholder="Enter your name"
+                maxlength="100"
+                required
+            >
+
+            <label for="register-email">Email Address</label>
+            <input
+                type="email"
+                id="register-email"
+                placeholder="Enter your email"
+                maxlength="150"
+                required
+            >
+
+            <label for="register-password">Password</label>
+            <input
+                type="password"
+                id="register-password"
+                placeholder="Create a password"
+                minlength="8"
+                required
+            >
+
+            <button type="submit" id="register-btn">
+                Create Account
+            </button>
+
+            <p id="register-message" class="message" role="status"></p>
+
+        </form>
+
+        <a href="index.html" class="back-link">
+            ← Back to Home
+        </a>
+
+    </main>
+
+    <script>
+        const loginTab = document.getElementById("login-tab");
+        const registerTab = document.getElementById("register-tab");
+
+        const loginForm = document.getElementById("customer-login-form");
+        const registerForm = document.getElementById("register-form");
+
+        loginTab.addEventListener("click", () => {
+            loginTab.classList.add("active");
+            registerTab.classList.remove("active");
+
+            loginForm.classList.add("active");
+            registerForm.classList.remove("active");
+        });
+
+        registerTab.addEventListener("click", () => {
+            registerTab.classList.add("active");
+            loginTab.classList.remove("active");
+
+            registerForm.classList.add("active");
+            loginForm.classList.remove("active");
+        });
+    </script>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase | Products</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .products-header {
+            background: #173b78;
+            color: white;
+            padding: 18px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .products-header nav {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .products-header a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .products-main {
+            padding: 40px 6%;
+        }
+
+        .products-main h1 {
+            color: #173b78;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 450px;
+            padding: 13px;
+            margin: 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .product-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .product-image {
+            font-size: 65px;
+            background: #eff6ff;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .product-card h3 {
+            color: #173b78;
+        }
+
+        .product-card button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .product-card button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        .cart-link {
+            background: white;
+            color: #173b78 !important;
+            padding: 10px 16px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="products-header">
+        <h2>🛍️ ShopEase.</h2>
+
+        <nav>
+            <a href="products.html">Products</a>
+            <a href="orders.html">My Orders</a>
+            <a href="cart.html" class="cart-link">
+                🛒 Cart (<span id="cart-count">0</span>)
+            </a>
+            <a href="#" id="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <main class="products-main">
+
+        <h1>Our Products</h1>
+        <p>Discover quality products at affordable prices.</p>
+
+        <input
+            type="search"
+            id="search-products"
+            class="search-box"
+            placeholder="Search products..."
+        >
+
+        <div id="product-list" class="product-grid">
+            <p>Loading products...</p>
+        </div>
+
+        <p id="product-message" role="status"></p>
+
+    </main>
+
+    <script src="products.js"></script>
+
+</body>
+</html>
